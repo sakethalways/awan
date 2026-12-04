@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Cloud, Mail, Phone, MapPin, Linkedin, Twitter, Github } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Twitter, Github } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -9,8 +9,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link to="/" className="flex items-center gap-2 mb-4">
-              <Cloud className="w-7 h-7 text-primary" />
-              <span className="text-lg font-bold font-display text-foreground">AWAN</span>
+              <img src="/awan%20logo.jpeg" alt="Awan" className="w-16 h-10 rounded-md object-cover object-[center_30%]" />
             </Link>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6">
               Integrated consulting, engineering, cloud, cybersecurity, and managed services — transforming organizations with confidence.

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Star, Quote, ArrowRight, Building2 } from "lucide-react";
+import { Star, Quote, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/Reveal";
 import ParallaxImage from "@/components/ParallaxImage";
@@ -57,14 +57,14 @@ const reviews = [
 ];
 
 const clients = [
-  "Northwind Logistics",
-  "Helios Fintech",
-  "Meridian Retail",
-  "Brightline Mfg.",
-  "Aurora Health",
-  "Lattice Robotics",
-  "Cobalt Energy",
-  "Vanta Capital",
+  { name: "Northwind Logistics", logo: "/northwind.png" },
+  { name: "Helios Fintech", logo: "/helios-logo.png" },
+  { name: "Meridian Retail", logo: "/cropped-Retail-Integration-Logo-2-1.jpg.webp" },
+  { name: "Brightline Mfg.", logo: "/brightline.png" },
+  { name: "Aurora Health", logo: "/aurora%20health.png" },
+  { name: "Lattice Robotics", logo: "/robot.png" },
+  { name: "Cobalt Energy", logo: "/cobalt%20energy.png" },
+  { name: "Vanta Capital", logo: "/vanta.png" },
 ];
 
 const Clients = () => {
@@ -134,27 +134,40 @@ const Clients = () => {
         </div>
       </section>
 
-      {/* Client tiles */}
-      <section className="py-12 lg:py-16 border-y border-border bg-card/30">
-        <div className="container mx-auto px-4">
+      {/* Client logos */}
+      <section className="py-10 sm:py-12 lg:py-16 relative overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: "url(/download.jpg)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        <div className="absolute inset-0 bg-background/40" />
+        <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-background to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+        <div className="container mx-auto px-4 relative z-10">
           <Reveal>
-            <p className="text-center text-accent text-sm font-semibold uppercase tracking-wider mb-8">
+            <p className="text-center text-accent text-xs sm:text-sm font-semibold uppercase tracking-wider mb-8 sm:mb-10">
               A few of the teams we work with
             </p>
           </Reveal>
           <Reveal
             stagger
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 sm:gap-x-12 lg:gap-x-16 gap-y-8 sm:gap-y-10 items-center justify-items-center max-w-5xl mx-auto"
           >
             {clients.map((c) => (
               <div
-                key={c}
-                className="glass rounded-2xl px-4 py-6 flex items-center justify-center gap-2.5 group hover:bg-card/80 hover:-translate-y-1 transition-all"
+                key={c.name}
+                className="flex items-center justify-center group w-full"
               >
-                <Building2 className="w-4 h-4 text-accent group-hover:scale-110 transition-transform" />
-                <span className="text-sm font-medium text-foreground/85">
-                  {c}
-                </span>
+                <img
+                  src={c.logo}
+                  alt={c.name}
+                  loading="lazy"
+                  className="h-10 sm:h-12 lg:h-14 w-auto max-w-[160px] sm:max-w-[180px] object-contain group-hover:scale-110 transition-transform duration-300"
+                />
               </div>
             ))}
           </Reveal>
